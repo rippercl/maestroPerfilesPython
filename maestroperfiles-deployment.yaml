@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maestroperfiles-ENV
+  labels:
+    app: maestroperfiles-ENV
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: maestroperfiles-ENV
+  template:
+    metadata:
+      labels:
+        app: maestroperfiles-ENV
+    spec:
+      imagePullSecrets:
+      - name: harbor-secret
+      containers:
+      - name: maestroperfiles-ENV
+        image: az-harbortanzu.ips.gob.cl/apps/maestroperfiles-ENV:VERSION
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 200m
+            memory: 256Mi
+        env:
+        - name: TZ
+          value: "America/Santiago"
+        volumeMounts:
+        - name: localtime-volume
+          mountPath: /etc/localtime
+          readOnly: true
+        - name: timezone-volume
+          mountPath: /etc/timezone
+          readOnly: true
+      dnsPolicy: Default
+      volumes:
+      - name: localtime-volume
+        hostPath:
+          path: /etc/localtime
+          type: File
+      - name: timezone-volume
+        hostPath:
+          path: /etc/timezone
+          type: File
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: maestroperfiles-svc
+  name: maestroperfiles-svc
+spec:
+  ports:
+  - name: 80-80
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+     app: maestroperfiles-ENV
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: maestroperfiles-ENV-ing
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target:  "/"
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: FQDN
+    http:
+      paths:
+      - backend:
+          service:
+            name: maestroperfiles-svc
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  tls:
+   - hosts:
+     - FQDN
+     secretName: new-tls-secret

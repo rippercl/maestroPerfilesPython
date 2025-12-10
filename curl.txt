@@ -1,0 +1,209 @@
+lista todos los usuarios
+http://127.0.0.1:5000/usuarios
+curl -X GET "http://127.0.0.1:5000/usuarios"
+
+
+consulta usuario
+http://127.0.0.1:5000/usuarios?codigo_usuario=cefuentesa
+curl -X GET "http://127.0.0.1:5000/usuarios?codigo_usuario=<codigo_usuario>"
+
+crea usuario
+curl -X POST "http://127.0.0.1:5000/crearUsuario" \
+-H "Content-Type: application/json" \
+-d '{
+    "codigoUsuario": "usuario123",
+    "nombre": "Nombre Usuario",
+    "correoElectronico": "usuario@ejemplo.com",
+    "estado": "A",
+    "fechaCreacion": "2023-05-15T10:30:00",
+    "fechaModificacion": "2023-05-15T10:30:00",
+    "codigoUsuarioCreacion": "admin",
+    "codigoUsuarioModificacion": "admin"
+}'
+
+actualiza usuario
+curl -X POST "http://127.0.0.1:5000/actualizarUsuario" \
+-H "Content-Type: application/json" \
+-d '{
+    "codigoUsuario": "usuario123",
+    "nombre": "Nombre Actualizado",
+    "correoElectronico": "actualizado@ejemplo.com",
+    "estado": "A",
+    "codigoUsuarioModificacion": "admin"
+}'
+
+elimina usuario
+
+************************************************************************************************
+servicios
+
+lista los servicios
+http://127.0.0.1:5000/servicios
+curl -X GET "http://127.0.0.1:5000/servicios"
+
+lista servicio individual
+http://127.0.0.1:5000/servicios?tipo_servicio=sadm
+curl -X GET "http://127.0.0.1:5000/servicios?tipo_servicio=<tipo_servicio>"
+
+
+
+************************************************************************************************
+comando despliega docker
+docker run -p 5000:5000 mi-app-flask
+
+
+************************************************************************************************
+Aplicaciones
+http://127.0.0.1:5000/app?codigo_aplicacion=apli00000000
+
+crea aplicacion
+curl -X POST 'http://127.0.0.1:5000/crearAplicacion' \
+    -H 'Content-Type: application/json' \
+    -d '{
+        "codigoAplicacion": "valor_codigo_aplicacion",
+        "nombre": "valor_nombre",
+        "descripcion": "valor_descripcion"
+    }'
+
+actualiza aplicacion 
+curl -X PUT 'http://localhost:5000/actualizarAplicacion' \
+    -H 'Content-Type: application/json' \
+    -d '{
+        "codigoAplicacion": "valor_codigo_aplicacion",
+        "nombre": "valor_nombre",
+        "descripcion": "valor_descripcion"
+    }'
+
+elimina aplicacion
+curl -X DELETE 'http://localhost:5000/eliminarAplicacion' \
+    -H 'Content-Type: application/json' \
+    -d '{
+        "codigoAplicacion": "valor_codigo_aplicacion"
+    }'
+
+
+
+
+************************************************************************************************
+perfiles
+lista perfiles
+http://127.0.0.1:5000/perfiles
+
+consulta individual
+http://127.0.0.1:5000/perfiles?codigo_perfil=<tipo_perfil>
+
+Consulta perfil individual
+curl -X GET "http://localhost:5000/consultarPerfil?codigoAplicacion=APP01&codigoPerfil=PROF01" 
+-H "accept: application/json"
+
+
+crea perfil
+curl -X POST 'http://127.0.0.1:5000/crearPerfil' \
+    -H 'Content-Type: application/json' \
+    -d '{
+        "codigoAplicacion": "valor_codigo_aplicacion",
+        "codigoPerfil": "valor_codigo_perfil",
+        "nombre": "valor_nombre",
+        "descripcion": "valor_descripcion",
+        "estado": "valor_estado",
+        "codigoUsuarioCreacion": "valor_codigo_usuario_creacion",
+        "codigoUsuarioModificacion": "valor_codigo_usuario_modificacion"
+    }'
+
+edita perfil
+curl -X POST http://172.0.0.1:5000/actualizarPerfil \
+-H "Content-Type: application/json" \
+-d '{
+    "codigoAplicacion": "tu_codigo_aplicacion",
+    "codigoPerfil": "tu_codigo_perfil",
+    "nombre": "tu_nombre",
+    "descripcion": "tu_descripcion",
+    "estado": "A",
+    "codigoUsuarioModificacion": "tu_codigo_usuario_modificacion"
+}'
+
+elimina perfil
+curl -X POST http://localhost:5000/eliminarPerfil \
+-H "Content-Type: application/json" \
+-d '{
+    "codigoAplicacion": "tu_codigo_aplicacion",
+    "codigoPerfil": "tu_codigo_perfil"
+}'
+
+
+************************************************************************************************
+perfiesExternos
+http://127.0.0.1:5000/perfilesexternos
+
+consulta individual
+http://127.0.0.1:5000/perfilesexternos?codigo_perfilExterno=pmanadf00004
+
+
+crea perfil externo
+curl -X POST \
+  http://127.0.0.1:5000/crearPerfilExterno \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "codigoAplicacion": "APP001",
+    "codigoPerfilExterno": "PERFEXT001",
+    "nombre": "Perfil Externo de Prueba",
+    "descripcion": "Descripción del perfil externo de prueba",
+    "estado": "A",
+    "codigoUsuarioCreacion": "USER001",
+    "codigoUsuarioModificacion": "USER001"
+  }'
+
+
+editar perfil externo
+curl --location 'http://127.0.0.1:5000/editarPerfilExterno' \
+-H 'Content-Type: application/json' \
+-d '{
+    "codigoAplicacion": "apli00000000",
+    "codigoPerfilExterno": "PERFEXT001",
+    "nombre": "Perfil ",
+    "descripcion": "Descripción del perfil a",
+    "estado": "A",
+    "codigoUsuarioModificacion": "USER002"
+  }'
+
+
+
+
+************************************************************************************************
+roles
+http://127.0.0.1:5000/roles?tipo_rol
+
+consulta individual
+http://127.0.0.1:5000/roles?tipo_rol=<tipo_rol>
+
+
+************************************************************************************************
+usuarios externos
+http://127.0.0.1:5000/usuariosExternos
+
+http://127.0.0.1:5000/usuariosExternos?codigo_usuarioExterno=11975924
+
+
+crea usuario externo
+curl --location 'http://127.0.0.1:5000/crearUsuarioExterno' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "run_usuario_externo": 13259862,
+    "dv_usuario_externo": "2",
+    "correo_electronico": "correo@ejemplo.com",
+    "codigo_perfil_externo": "pmanadf00004",
+    "rut_entidad": 81826800,
+    "numero_telefono": 123456789,
+    "numero_celular": 987654321,
+    "estado_usuario_externo": "A",
+    "fecha_creacion": "2025-01-13",
+    "fecha_modificacion": "2025-01-13",
+    "codigo_usuario_creacion": "cefuentesa",
+    "codigo_usuario_modificacion": "cefuentesa",
+    "nombres": "Christian",
+    "apellido_paterno": "Fuentes",
+    "apellido_materno": "Aviles"
+}'
+
+
+************************************************************************************************

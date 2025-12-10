@@ -1,0 +1,25 @@
+lista todos los usuarios
+http://127.0.0.1:5000/usuarios
+curl -X GET "http://127.0.0.1:5000/usuarios"
+
+
+lista usuarios
+http://127.0.0.1:5000/usuarios?codigo_usuario=cefuentesa
+curl -X GET "http://127.0.0.1:5000/usuarios?codigo_usuario=<codigo_usuario>"
+
+
+
+
+
+
+************************************************************************************************
+servicios
+
+lista los servicios
+http://127.0.0.1:5000/servicios
+curl -X GET "http://127.0.0.1:5000/servicios"
+
+lista servicio individual
+http://127.0.0.1:5000/servicios?tipo_servicio=sadm
+curl -X GET "http://127.0.0.1:5000/servicios?tipo_servicio=<tipo_servicio>"
+
